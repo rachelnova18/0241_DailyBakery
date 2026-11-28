@@ -6,9 +6,13 @@
     <string name="register_title">Daftar Akun</string>
     <string name="label_nama">Nama Lengkap</string>
     <string name="label_email">Email</string>
+    <string name="label_no_hp">Nomor HP</string>
     <string name="label_password">Password</string>
     <string name="btn_login">Masuk</string>
     <string name="btn_register">Daftar</string>
+    <string name="btn_logout">Keluar</string>
+    <string name="prompt_to_register">Belum punya akun? Daftar</string>
+    <string name="prompt_to_login">Sudah punya akun? Masuk</string>
 
     <!-- Umum -->
     <string name="loading">Memuat...</string>
