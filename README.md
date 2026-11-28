@@ -1,24 +1,19 @@
-# Laporan Riwayat Perubahan
+# Laporan Riwayat Perubahan — Aplikasi Android
 
 **Proyek:** DailyBakery (`0241_DailyBakery`)  
-**Backend API:** [0241_API_DailyBakery](https://github.com/rachelnova18/0241_API_DailyBakery)  
 **Pengembang:** Rachel Nova Sari (20240140241)  
-**Navigasi:** [SRS Revision History](#-srs-revision-history) | [Week 10](#-week-10) | [Week 11](#-week-11)
+**Tech Stack:** Kotlin, Jetpack Compose, Material Design 3, Retrofit, Gson, Navigation Compose, MVVM  
+**Backend API:** `0241_API_DailyBakery` (Node.js, Express.js, PostgreSQL)  
+**Navigasi:** [Setup Lokal](#-setup-lokal) | [Week 10](#-week-10) | [Week 11](#-week-11)
 
 ---
 
-## 📄 SRS Revision History
+## ⚙️ Setup Lokal
 
-Riwayat revisi dokumen **Software Requirement Specification (SRS)** proyek **DailyBakery**:
-
-| Date | Version | Description | Author(s) |
-| :--- | :---: | :--- | :--- |
-| 18/11/2026 | 0.1 | Draft Version — Inisialisasi dokumen SRS dan penyusunan Bab 1 (Introduction) | Rachel Nova Sari |
-| 19/11/2026 | 0.2 | Penyusunan Bab 2 (Overall Description), diagram arsitektur sistem, serta rancangan ERD & RAT | Rachel Nova Sari |
-| 21/11/2026 | 0.3 | Penyusunan Bab 3 (System Features) — rincian 6 fitur utama dan kebutuhan fungsional (`REQ-1` s.d. `REQ-40`) | Rachel Nova Sari |
-| 22/11/2026 | 0.4 | Penyusunan Bab 4 (External Interface Requirements), Bab 5 (Nonfunctional Requirements), Bab 6 (Other Requirements), dan Appendix A (Glossary) | Rachel Nova Sari |
-| 24/11/2026 | 0.5 | Penyesuaian struktur dokumen sesuai template (pemindahan ERD & RAT ke Bab 6.1, format tabel Bab 3, dan kelengkapan singkatan Bab 1.6) | Rachel Nova Sari |
-| 29/11/2026 | 1.0 | Finalisasi format tabel, kelengkapan dokumen SRS (`DailyBakery_SRS_0241`), dan pengumpulan SRS | Rachel Nova Sari |
+1. Pastikan server backend (`0241_API_DailyBakery`) sudah berjalan di `http://localhost:3000`.
+2. Buka proyek ini di **Android Studio** dan lakukan **Gradle Sync**.
+3. Konfigurasi `BASE_URL` pada `RetrofitClient.kt` menggunakan `http://10.0.2.2:3000/` untuk akses localhost dari Android Emulator.
+4. Jalankan aplikasi pada Emulator (Android API 24+).
 
 ---
 
@@ -26,18 +21,15 @@ Riwayat revisi dokumen **Software Requirement Specification (SRS)** proyek **Dai
 
 ### Ringkasan Eksekutif Week 10
 
-Pada Week 10, pengerjaan proyek **DailyBakery** mencakup inisialisasi repositori GitHub dan penyusunan draf dokumen SRS:
-
-1. **Inisialisasi Repositori GitHub (`0241_DailyBakery`)**: Pembuatan repositori proyek dan dokumentasi awal `README.md`.
-2. **Penyusunan Draf Dokumen SRS**: Penyusunan draf SRS secara bertahap (versi `0.1` hingga `0.5`) beserta diagram arsitektur, ERD, dan RAT.
+Pada Week 10, pengerjaan berfokus pada inisialisasi repositori proyek Android dan penyusunan dokumen **Software Requirements Specification (SRS) v1.0** untuk sistem pre-order DailyBakery, termasuk perancangan arsitektur, struktur navigasi, dan riwayat revisi dokumentasi.
 
 **📜 Daftar Riwayat Commit — Week 10**
 
-| No | Hash Commit | Pesan Commit | Tanggal |
-| :---: | :---: | :--- | :--- |
-| 1 | `05f76d9` | Initial commit | Tue Nov 24 2026 +0700 |
-| 2 | `216dd4b` | Add SRS revision history and Week 10 summary | Tue Nov 24 2026 +0700 |
-| 3 | `d4377d5` | Update navigation and content for Week 10 | Sun Nov 29 2026 +0700 |
+| No | Hash Commit | Pesan Commit |
+| :---: | :---: | :--- |
+| 1 | `05f76d9` | Initial commit |
+| 2 | `216dd4b` | Add SRS revision history and Week 10 summary |
+| 3 | `d4377d5` | Update navigation and content for Week 10 |
 
 ---
 
@@ -45,16 +37,20 @@ Pada Week 10, pengerjaan proyek **DailyBakery** mencakup inisialisasi repositori
 
 ### Ringkasan Eksekutif Week 11
 
-Pada Week 11, fokus pengerjaan adalah finalisasi dokumen SRS, pembangunan pondasi Backend API, dan persiapan struktur awal aplikasi Mobile Android:
+Pada Week 11, pengerjaan aplikasi Android **DailyBakery** mencakup persiapan fondasi proyek, konfigurasi jaringan, pembuatan model data sesuai skema backend & SRS, serta penyiapan layer koneksi API Retrofit:
 
-1. **Finalisasi & Pengumpulan Dokumen SRS (`1.0`)**: Perapian format tabel, pengecekan kelengkapan spesifikasi (`DailyBakery_SRS_0241`), dan pengumpulan dokumen SRS.
-2. **Inisialisasi Backend API (`0241_API_DailyBakery`)**: Setup Express.js, pembuatan skema database PostgreSQL (`users`, `products`, `po_schedules`), serta implementasi endpoint autentikasi (`register` & `login`). *(Detail riwayat commit tersedia di repositori Backend API).*
-3. **Pondasi Aplikasi Mobile (`0241_DailyBakery`)**: Penambahan izin internet, konfigurasi dependensi Retrofit, Navigation Compose, dan ViewModel pada Gradle Version Catalog, pembuatan resource dasar (`strings.xml`, `dimens.xml`), serta pembuatan data model awal (`User` dan `Product`).
+1. **Konfigurasi Gradle, Manifest, & Resources**: Penambahan dependensi Retrofit, Gson Converter, Navigation Compose, dan ViewModel Compose pada `libs.versions.toml` & `app/build.gradle.kts`; penambahan izin `INTERNET` dan `usesCleartextTraffic="true"` di `AndroidManifest.xml`; serta pembuatan resource dasar di `strings.xml` dan `dimens.xml`.
+2. **Pembuatan Data Model & Auth DTO**: Implementasi `User.kt` (`User`, `RegisterRequest`, `LoginRequest`, `LoginResponse`) dan `Product.kt` pada paket `data/model` yang selaras dengan skema PostgreSQL dan SRS.
+3. **Konfigurasi Retrofit & Endpoint Auth**: Implementasi `RetrofitClient.kt` (`http://10.0.2.2:3000/`) dan `ApiService.kt` (endpoint `register`, `login`, `refreshToken`, `logout`) beserta response DTO pada paket `data/remote`.
 
 **📜 Daftar Riwayat Commit — Week 11**
 
-| No | Hash Commit | Pesan Commit | Tanggal |
-| :---: | :---: | :--- | :--- |
-| 1 | `b9647f4` | build: add internet permission, retrofit, and navigation in version catalog | Sun Nov 29 2026 +0700 |
-| 2 | `a8117c9` | feat: add base strings and dimens resources | Sun Nov 29 2026 +0700 |
-| 3 | `af2f007` | feat: create initial User and Product data models | Sun Nov 29 2026 +0700 |
+| No | Hash Commit | Pesan Commit |
+| :---: | :---: | :--- |
+| 1 | `b9647f4` | build: add internet permission, retrofit, and navigation in version catalog |
+| 2 | `a8117c9` | feat: add base strings and dimens resources |
+| 3 | `af2f007` | feat: create initial User and Product data models |
+| 4 | `6cf3817` | docs: update README with SRS v1.0 and Week 11 progress |
+| 5 | `1529e3e` | chore: konfigurasi gradle, manifest, strings, dan dimens |
+| 6 | `c3a72c0` | feat: tambah data model User, Auth DTO, dan Product sesuai SRS |
+| 7 | `10290e3` | feat: tambah konfigurasi RetrofitClient dan endpoint auth ApiService |
