@@ -27,10 +27,10 @@ Pada Week 9, pengerjaan berfokus pada tahap inisiasi dan perancangan awal proyek
 
 | Tanggal | Versi | Deskripsi Progres | Penulis |
 | :---: | :---: | :--- | :--- |
-| 08/11/2026 | 0.1-init | Perumusan konsep aplikasi *DailyBakery* (sistem Pre-Order roti & pastry) dan pemetaan aktor (Admin & Pembeli) | Rachel Nova Sari |
-| 10/11/2026 | 0.1-init | Perancangan awal 6 entitas basis data (`users`, `products`, `po_schedules`, `orders`, `order_items`, `reviews`) dan relasinya | Rachel Nova Sari |
-| 12/11/2026 | 0.1-init | Pemetaan daftar fitur utama (CRUDS, JWT Auth, & Local File Storage) serta alur *Role-Based UI* | Rachel Nova Sari |
-| 14/11/2026 | 0.1-init | Persiapan template dokumen SRS (IEEE 830) dan lingkungan pengembangan (Android Studio, Node.js, PostgreSQL) | Rachel Nova Sari |
+| 08/11/2026 | 0.0.1 | Perumusan konsep aplikasi *DailyBakery* (sistem Pre-Order roti & pastry) dan pemetaan aktor (Admin & Pembeli) | Rachel Nova Sari |
+| 10/11/2026 | 0.0.2 | Perancangan awal 6 entitas basis data (`users`, `products`, `po_schedules`, `orders`, `order_items`, `reviews`) dan relasinya | Rachel Nova Sari |
+| 12/11/2026 | 0.0.3 | Pemetaan daftar fitur utama (CRUDS, JWT Auth, & Local File Storage) serta alur *Role-Based UI* | Rachel Nova Sari |
+| 14/11/2026 | 0.0.4 | Persiapan template dokumen SRS (IEEE 830) dan lingkungan pengembangan (Android Studio, Node.js, PostgreSQL) | Rachel Nova Sari |
 
 ---
 
@@ -106,5 +106,3 @@ Pada Week 12, pengerjaan berfokus pada finalisasi revisi dokumen **SRS** sesuai 
 
 | No | Hash Commit | Pesan Commit |
 | :---: | :---: | :--- |
-| 1 | `xxxxxxx` | docs: update README dan revisi final SRS Week 12 |
-| 2 | `xxxxxxx` | *(Tambahkan commit code Week 12 setelah di-push)* |
