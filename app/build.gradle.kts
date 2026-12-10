@@ -45,6 +45,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
+    implementation("androidx.compose.material:material-icons-extended")
     // Retrofit & Gson (koneksi ke Backend API)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
