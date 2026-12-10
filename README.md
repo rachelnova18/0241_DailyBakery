@@ -94,7 +94,13 @@ Pada Week 11, pengerjaan mencakup penyelesaian Bab 4–6 dan diagram UML pada do
 
 ### Ringkasan Eksekutif Week 12
 
-Pada Week 12, pengerjaan berfokus pada finalisasi revisi dokumen **SRS** sesuai masukan asisten dosen serta lanjutan implementasi fitur aplikasi Android **DailyBakery** (autentikasi, manajemen sesi JWT, UI Jetpack Compose, dan integrasi CRUDS).
+Pada Week 12, pengerjaan mencakup finalisasi revisi dokumen **SRS** sesuai masukan asisten dosen serta implementasi dan pengujian *end-to-end* modul **Autentikasi, Manajemen Sesi JWT, dan Role-Based Navigation** pada aplikasi Android **DailyBakery**:
+
+1. **Model Data Lanjutan (`PoAndOrder.kt`)**: Pembuatan model data untuk entitas Jadwal Pre-Order (`PoSchedule`), Pesanan (`Order`, `OrderItem`), dan Ulasan (`Review`) agar selaras dengan 6 tabel basis data PostgreSQL.
+2. **Manajemen Sesi & Interceptor JWT**: Implementasi `SessionManager.kt` berbasis **Jetpack DataStore Preferences** untuk menyimpan `access_token`, `refresh_token`, `role`, dan profil pengguna secara persisten, dilengkapi `AuthInterceptor.kt` (penyisipan header `Authorization: Bearer`) dan `TokenAuthenticator.kt` (pembaruan token otomatis saat HTTP `401`).
+3. **Arsitektur MVVM (`AuthRepository` & `AuthViewModel`)**: Implementasi layer repository dan `StateFlow`-based `AuthViewModel` untuk menangani proses registrasi (`REQ-1`), login (`REQ-4`), logout (`REQ-6`), serta penanganan pesan error jaringan secara *fail-safe*.
+4. **UI Jetpack Compose & Role-Based Routing (`NavGraph`)**: Pembuatan layar `SplashScreen`, `LoginScreen`, dan `RegisterScreen` berbasis **Material Design 3**, serta pengaturan navigasi otomatis berdasarkan peran pengguna (`ADMIN` ke `AdminDashboardScreen` dan `PEMBELI` ke `HomePoScreen`).
+5. **Integrasi & Pengujian End-to-End**: Penyambungan `RetrofitClient` dan `MainActivity` dengan server backend Express (`0241_API_DailyBakery`) dan PostgreSQL (`dailybakery_db`), serta verifikasi alur registrasi, login, persistensi sesi, dan logout pada Android Emulator.
 
 **📋 Progres SRS — Week 12**
 
@@ -106,3 +112,9 @@ Pada Week 12, pengerjaan berfokus pada finalisasi revisi dokumen **SRS** sesuai 
 
 | No | Hash Commit | Pesan Commit |
 | :---: | :---: | :--- |
+| 1 | `4cd4947` | feat: tambah model data PoSchedule, Order, OrderItem, dan Review sesuai SRS |
+| 2 | `28df5da` | feat: implementasi SessionManager menggunakan Jetpack DataStore |
+| 3 | `9b8d3fc` | feat: tambah AuthInterceptor dan TokenAuthenticator untuk auto-refresh JWT |
+| 4 | `ea4884f` | buat AuthRepository dan AuthViewModel berbasis StateFlow |
+| 5 | `d55d7af` | buat UI SplashScreen, LoginScreen, dan RegisterScreen dengan Material 3 |
+| 6 | `f4262f2` | hubungkan RetrofitClient, MainActivity, dan Navigation Compose Role-Based UI |
