@@ -4,7 +4,7 @@
 **Pengembang:** Rachel Nova Sari (20240140241)  
 **Tech Stack:** Kotlin, Jetpack Compose, Material Design 3, Retrofit, Gson, Navigation Compose, MVVM  
 **Backend API:** `0241_API_DailyBakery` (Node.js, Express.js, PostgreSQL)  
-**Navigasi:** [Setup Lokal](#-setup-lokal) | [Week 9](#-week-9-8-14-november-2026) | [Week 10](#-week-10-15-21-november-2026) | [Week 11](#-week-11-22-28-november-2026) | [Week 12](#-week-12-29-november---5-desember-2026)
+**Navigasi:** [Setup Lokal](#-setup-lokal) | [Week 9](#-week-9-8-14-november-2026) | [Week 10](#-week-10-15-21-november-2026) | [Week 11](#-week-11-22-28-november-2026) | [Week 12](#-week-12-29-november---5-desember-2026) | [Week 13](#-week-13-6-12-desember-2026)
 
 ---
 
@@ -118,3 +118,23 @@ Pada Week 12, pengerjaan mencakup finalisasi revisi dokumen **SRS** sesuai masuk
 | 4 | `ea4884f` | buat AuthRepository dan AuthViewModel berbasis StateFlow |
 | 5 | `d55d7af` | buat UI SplashScreen, LoginScreen, dan RegisterScreen dengan Material 3 |
 | 6 | `f4262f2` | hubungkan RetrofitClient, MainActivity, dan Navigation Compose Role-Based UI |
+
+## 📌 Week 13 (6-12 Desember 2026)
+
+### Ringkasan Eksekutif Week 13
+
+Pada Week 13, pengerjaan berfokus pada implementasi dan pengujian *end-to-end* modul **Katalog Produk** dan **Jadwal Pre-Order (PO)** secara penuh (CRUDS) untuk peran **Admin** maupun **Pembeli**:
+
+1. **Integrasi API & Layer Repository (`ProductRepository` & `PoRepository`)**: Penambahan endpoint CRUD `products` dan `po_schedules` beserta parameter pencarian (*search*) dan filter kategori/status pada `ApiService.kt`, serta implementasi repository untuk mengelola komunikasi data ke backend Express & PostgreSQL.
+2. **Layer ViewModel (`ProductViewModel` & `PoViewModel`)**: Implementasi state management berbasis `StateFlow` (`ProductUiState` dan `PoUiState`) lengkap dengan `ViewModelProvider.Factory` untuk menangani status *loading*, daftar data, pesan sukses, dan penanganan error.
+3. **UI Pembeli (`HomePoScreen.kt`)**: Pembuatan layar utama pembeli berbasis **Material Design 3** yang menampilkan daftar **Jadwal Open PO Aktif** (horizontal), kolom **Pencarian Produk**, **Filter Kategori** (`FilterChip`), dan **Katalog Menu** beserta harga format Rupiah dan status ketersediaan.
+4. **UI Admin (`AdminDashboardScreen.kt`)**: Pembuatan dashboard admin dengan 2 tab (**Kelola Produk** dan **Jadwal PO**), tombol *FloatingActionButton* (`+`), form dialog tambah/edit (`ProductFormDialog` & `PoFormDialog`), fitur pencarian, tombol hapus, serta notifikasi *Snackbar*.
+5. **Integrasi Navigasi & Pengujian End-to-End**: Penambahan dependensi `material-icons-extended`, penyambungan `ProductViewModel`, `PoViewModel`, `HomePoScreen`, dan `AdminDashboardScreen` ke `NavGraph.kt` dan `MainActivity.kt`, serta verifikasi alur CRUD Admin dan tampilan Pembeli pada Android Emulator.
+
+**📜 Daftar Riwayat Commit (Code) — Week 13**
+
+| No | Hash Commit | Pesan Commit |
+| :---: | :---: | :--- |
+| 1 | `9bc769b` | buat ProductViewModel dan PoViewModel berbasis StateFlow |
+| 2 | `0c4bddc` | tambah endpoint, repository, dan konfigurasi koneksi Produk & Jadwal PO |
+| 3 | `13fa080` | buat HomePoScreen, AdminDashboardScreen, dan integrasi NavGraph & MainActivity |
