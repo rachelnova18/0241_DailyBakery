@@ -19,7 +19,7 @@ class TokenAuthenticator(
 
         return if (!newAccessToken.isNullOrBlank()) {
             runBlocking { sessionManager.updateAccessToken(newAccessToken) }
-            response.request().newBuilder()
+            response.request.newBuilder()
                 .header("Authorization", "Bearer $newAccessToken")
                 .build()
         } else {
@@ -30,10 +30,10 @@ class TokenAuthenticator(
 
     private fun responseCount(response: Response): Int {
         var count = 1
-        var prior = response.priorResponse()
+        var prior = response.priorResponse
         while (prior != null) {
             count++
-            prior = prior.priorResponse()
+            prior = prior.priorResponse
         }
         return count
     }
