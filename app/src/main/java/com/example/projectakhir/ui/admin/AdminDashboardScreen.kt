@@ -1,13 +1,55 @@
 package com.example.projectakhir.ui.admin
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.ExitToApp
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -17,6 +59,8 @@ import com.example.projectakhir.data.model.PoSchedule
 import com.example.projectakhir.data.model.Product
 import com.example.projectakhir.data.remote.PoScheduleRequest
 import com.example.projectakhir.data.remote.ProductRequest
+import com.example.projectakhir.ui.screen.AdminOrdersTab
+import com.example.projectakhir.ui.viewmodel.OrderViewModel
 import com.example.projectakhir.ui.viewmodel.PoViewModel
 import com.example.projectakhir.ui.viewmodel.ProductViewModel
 import java.text.NumberFormat
@@ -27,13 +71,15 @@ import java.util.Locale
 fun AdminDashboardScreen(
     productViewModel: ProductViewModel,
     poViewModel: PoViewModel,
+    orderViewModel: OrderViewModel,
     onLogout: () -> Unit
 ) {
     val productState by productViewModel.uiState.collectAsState()
     val poState by poViewModel.uiState.collectAsState()
+    val orderState by orderViewModel.uiState.collectAsState()
 
     var selectedTab by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Kelola Produk", "Jadwal PO")
+    val tabs = listOf("Produk", "Jadwal PO", "Pesanan")
 
     // State Dialog Produk
     var showProductDialog by remember { mutableStateOf(false) }
@@ -48,6 +94,7 @@ fun AdminDashboardScreen(
     LaunchedEffect(Unit) {
         productViewModel.loadProducts()
         poViewModel.loadPoSchedules()
+        orderViewModel.loadAllOrders()
     }
 
     // Tampilkan notifikasi sukses/error di Snackbar
@@ -67,6 +114,14 @@ fun AdminDashboardScreen(
         }
     }
 
+    LaunchedEffect(orderState.successMessage, orderState.errorMessage) {
+        val msg = orderState.successMessage ?: orderState.errorMessage
+        if (msg != null) {
+            snackbarHostState.showSnackbar(msg)
+            orderViewModel.clearMessages()
+        }
+    }
+
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
@@ -76,6 +131,7 @@ fun AdminDashboardScreen(
                     IconButton(onClick = {
                         productViewModel.loadProducts()
                         poViewModel.loadPoSchedules()
+                        orderViewModel.loadAllOrders()
                     }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh")
                     }
@@ -86,18 +142,20 @@ fun AdminDashboardScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
-                onClick = {
-                    if (selectedTab == 0) {
-                        editingProduct = null
-                        showProductDialog = true
-                    } else {
-                        editingPo = null
-                        showPoDialog = true
+            if (selectedTab == 0 || selectedTab == 1) {
+                FloatingActionButton(
+                    onClick = {
+                        if (selectedTab == 0) {
+                            editingProduct = null
+                            showProductDialog = true
+                        } else {
+                            editingPo = null
+                            showPoDialog = true
+                        }
                     }
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = "Tambah")
                 }
-            ) {
-                Icon(Icons.Default.Add, contentDescription = "Tambah")
             }
         }
     ) { paddingValues ->
@@ -116,8 +174,8 @@ fun AdminDashboardScreen(
                 }
             }
 
-            if (selectedTab == 0) {
-                AdminProductTab(
+            when (selectedTab) {
+                0 -> AdminProductTab(
                     products = productState.products,
                     isLoading = productState.isLoading,
                     onSearch = { query -> productViewModel.loadProducts(search = query) },
@@ -129,8 +187,7 @@ fun AdminDashboardScreen(
                         productViewModel.deleteProduct(product.idProduct)
                     }
                 )
-            } else {
-                AdminPoTab(
+                1 -> AdminPoTab(
                     schedules = poState.schedules,
                     isLoading = poState.isLoading,
                     onEdit = { po ->
@@ -141,6 +198,7 @@ fun AdminDashboardScreen(
                         poViewModel.deletePoSchedule(po.idSchedule)
                     }
                 )
+                2 -> AdminOrdersTab(orderViewModel = orderViewModel)
             }
         }
     }
