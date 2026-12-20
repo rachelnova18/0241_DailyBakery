@@ -14,7 +14,6 @@ class AuthRepository(
             val response = apiService.login(LoginRequest(email = email, password = password))
             if (response.isSuccessful && response.body() != null) {
                 val body = response.body()!!
-                // Sesuaikan nama field token & role jika DTO di User.kt memakai camelCase/snake_case
                 val accessToken = body.accessToken
                 val refreshToken = body.refreshToken
                 val role = body.user.role
@@ -29,7 +28,7 @@ class AuthRepository(
                 Result.failure(Exception(msg))
             }
         } catch (e: Exception) {
-            Result.failure(Exception("Tidak dapat terhubung ke server"))
+            Result.failure(Exception("Tidak dapat terhubung ke server. Periksa koneksi Anda."))
         }
     }
 
@@ -59,7 +58,7 @@ class AuthRepository(
                 Result.failure(Exception(msg))
             }
         } catch (e: Exception) {
-            Result.failure(Exception("Tidak dapat terhubung ke server"))
+            Result.failure(Exception("Tidak dapat terhubung ke server. Periksa koneksi Anda."))
         }
     }
 
