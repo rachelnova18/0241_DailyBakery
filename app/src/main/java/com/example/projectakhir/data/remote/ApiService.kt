@@ -1,18 +1,26 @@
 package com.example.projectakhir.data.remote
 
+import com.example.projectakhir.data.model.CreateOrderRequest
 import com.example.projectakhir.data.model.LoginRequest
 import com.example.projectakhir.data.model.LoginResponse
+import com.example.projectakhir.data.model.OrderListApiResponse
+import com.example.projectakhir.data.model.OrderSingleApiResponse
 import com.example.projectakhir.data.model.PoSchedule
 import com.example.projectakhir.data.model.Product
 import com.example.projectakhir.data.model.RegisterRequest
+import com.example.projectakhir.data.model.UpdateOrderStatusRequest
 import com.google.gson.annotations.SerializedName
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.Multipart
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -78,7 +86,6 @@ interface ApiService {
     @GET("api/products")
     suspend fun getProducts(
         @Query("search") search: String? = null,
-
         @Query("kategori") kategori: String? = null
     ): Response<DataResponse<List<Product>>>
 
@@ -119,4 +126,34 @@ interface ApiService {
     suspend fun deletePoSchedule(
         @Path("id") id: Int
     ): Response<MessageResponse>
+
+    // ==========================================
+    // ENDPOINT ORDERS (WEEK 14)
+    // ==========================================
+    @POST("api/orders")
+    suspend fun createOrder(
+        @Body request: CreateOrderRequest
+    ): Response<OrderSingleApiResponse>
+
+    @GET("api/orders/my")
+    suspend fun getMyOrders(): Response<OrderListApiResponse>
+
+    @GET("api/orders")
+    suspend fun getAllOrders(
+        @Query("status_pesanan") statusPesanan: String? = null,
+        @Query("id_schedule") idSchedule: Int? = null
+    ): Response<OrderListApiResponse>
+
+    @PATCH("api/orders/{id}/status")
+    suspend fun updateOrderStatus(
+        @Path("id") idOrder: Int,
+        @Body request: UpdateOrderStatusRequest
+    ): Response<OrderSingleApiResponse>
+
+    @Multipart
+    @POST("api/orders/{id}/payment-proof")
+    suspend fun uploadPaymentProof(
+        @Path("id") orderId: Int,
+        @Part file: MultipartBody.Part
+    ): Response<OrderSingleApiResponse>
 }
