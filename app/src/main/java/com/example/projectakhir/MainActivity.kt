@@ -9,12 +9,14 @@ import androidx.navigation.compose.rememberNavController
 import com.example.projectakhir.data.local.SessionManager
 import com.example.projectakhir.data.remote.RetrofitClient
 import com.example.projectakhir.data.repository.AuthRepository
+import com.example.projectakhir.data.repository.OrderRepository
 import com.example.projectakhir.data.repository.PoRepository
 import com.example.projectakhir.data.repository.ProductRepository
 import com.example.projectakhir.ui.navigation.DailyBakeryNavGraph
 import com.example.projectakhir.ui.theme.ProjectAkhirTheme
 import com.example.projectakhir.ui.viewmodel.AuthViewModel
 import com.example.projectakhir.ui.viewmodel.AuthViewModelFactory
+import com.example.projectakhir.ui.viewmodel.OrderViewModel
 import com.example.projectakhir.ui.viewmodel.PoViewModel
 import com.example.projectakhir.ui.viewmodel.ProductViewModel
 
@@ -28,6 +30,7 @@ class MainActivity : ComponentActivity() {
         val authRepository = AuthRepository(apiService, sessionManager)
         val productRepository = ProductRepository(apiService)
         val poRepository = PoRepository(apiService)
+        val orderRepository = OrderRepository(apiService)
 
         setContent {
             ProjectAkhirTheme {
@@ -41,13 +44,17 @@ class MainActivity : ComponentActivity() {
                 val poViewModel: PoViewModel = viewModel(
                     factory = PoViewModel.Factory(poRepository)
                 )
+                val orderViewModel: OrderViewModel = viewModel(
+                    factory = OrderViewModel.Factory(orderRepository)
+                )
 
                 DailyBakeryNavGraph(
                     navController = navController,
                     sessionManager = sessionManager,
                     authViewModel = authViewModel,
                     productViewModel = productViewModel,
-                    poViewModel = poViewModel
+                    poViewModel = poViewModel,
+                    orderViewModel = orderViewModel
                 )
             }
         }
