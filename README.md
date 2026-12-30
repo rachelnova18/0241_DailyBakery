@@ -4,7 +4,7 @@
 **Pengembang:** Rachel Nova Sari (20240140241)  
 **Tech Stack:** Kotlin, Jetpack Compose, Material Design 3, Retrofit, Gson, Navigation Compose, MVVM  
 **Backend API:** `0241_API_DailyBakery` (Node.js, Express.js, PostgreSQL)  
-**Navigasi:** [Setup Lokal](#-setup-lokal) | [Week 9](#-week-9-8-14-november-2026) | [Week 10](#-week-10-15-21-november-2026) | [Week 11](#-week-11-22-28-november-2026) | [Week 12](#-week-12-29-november---5-desember-2026) | [Week 13](#-week-13-6-12-desember-2026)| [Week 14](#-week-14-13-20-desember-2026)
+**Navigasi:** [Setup Lokal](#-setup-lokal) | [Week 9](#-week-9-8-14-november-2026) | [Week 10](#-week-10-15-21-november-2026) | [Week 11](#-week-11-22-28-november-2026) | [Week 12](#-week-12-29-november---5-desember-2026) | [Week 13](#-week-13-6-12-desember-2026) | [Week 14](#-week-14-13-20-desember-2026) | [Week 15-16](#-week-15-16-21-31-desember-2026)
 
 ---
 
@@ -119,6 +119,8 @@ Pada Week 12, pengerjaan mencakup finalisasi revisi dokumen **SRS** sesuai masuk
 | 5 | `d55d7af` | buat UI SplashScreen, LoginScreen, dan RegisterScreen dengan Material 3 |
 | 6 | `f4262f2` | hubungkan RetrofitClient, MainActivity, dan Navigation Compose Role-Based UI |
 
+---
+
 ## 📌 Week 13 (6-12 Desember 2026)
 
 ### Ringkasan Eksekutif Week 13
@@ -176,3 +178,46 @@ Pada Week 14, pengerjaan berfokus pada implementasi dan pengujian *end-to-end* m
 | 17 | `5f2492c` | ui: integrate AdminOrdersTab in AdminDashboardScreen |
 | 18 | `53c8aa1` | feat: update NavGraph routes for order and admin flows |
 | 19 | `ea14137` | feat: update MainActivity entry setup |
+
+---
+
+## 📌 Week 15-16 (21-31 Desember 2026)
+
+### Ringkasan Eksekutif Week 15-16
+
+Pada Week 15-16, pengerjaan berfokus pada finalisasi seluruh modul aplikasi Android **DailyBakery**, mencakup penyempurnaan antarmuka visual, fitur upload foto produk, layar detail produk, modul ulasan produk, penyimpanan struk offline, serta pengujian *end-to-end* pada emulator:
+
+1. **Tema, Tipografi, & Aset Visual**: Pembaruan palet warna dan tema Material Design 3 (`Color.kt`, `Theme.kt`), pembaruan tipografi (`Type.kt`), serta penambahan aset gambar `hero_bakery.jpg` dan `logo_croissant.png`.
+2. **Jaringan, Autentikasi, & Navigasi**: Pembaruan `RetrofitClient.kt`, `ApiService.kt` (termasuk dukungan upload foto produk), `SessionManager.kt`, `AuthInterceptor.kt`, `TokenAuthenticator.kt`, `AuthRepository.kt`, `AuthViewModel.kt`, serta penyesuaian alur pada `SplashScreen.kt`, `MainActivity.kt`, `LoginScreen.kt`, `RegisterScreen.kt`, dan `NavGraph.kt`.
+3. **Upload Foto Produk, Detail Produk, & Jadwal PO**: Penambahan dukungan upload foto produk pada `ProductRepository.kt`, `ProductViewModel.kt`, dan `AdminDashboardScreen.kt` (beserta perbaikan reset filter `kategori = "ALL"` di dashboard admin agar seluruh produk tetap tampil setelah filter dari beranda pembeli), pembaruan `PoRepository.kt` & `PoViewModel.kt`, serta penambahan layar **`ProductDetailScreen.kt`**.
+4. **Penyempurnaan Beranda, Keranjang, & Alur Pesanan**: Pembaruan `OrderRepository.kt`, `OrderViewModel.kt`, `CartScreen.kt`, `OrderHistoryScreen.kt`, dan `AdminOrdersTab.kt`, serta penambahan komponen **`FloatingCartBar`** di `HomePoScreen.kt` yang menampilkan jumlah item dan total harga keranjang di atas *bottom bar* menuju layar checkout.
+5. **Modul Ulasan Produk**: Penambahan model data `ReviewDto.kt`, repositori `ReviewRepository.kt`, `ReviewViewModel.kt`, dialog ulasan `ReviewDialog.kt`, serta layar `ProductReviewsScreen.kt` untuk menampilkan, menambah, mengubah, dan menghapus ulasan produk.
+6. **Penyimpanan Struk Offline (`.txt`)**: Penambahan `ReceiptStorageHelper.kt` dan `SavedReceiptsScreen.kt` untuk menyimpan salinan nota pesanan berformat `.txt` secara lokal ke direktori `receipts` serta menampilkan daftar dan isi struk tanpa koneksi internet.
+
+**📜 Daftar Riwayat Commit (Code) — Week 15-16**
+
+| No | Hash Commit | Pesan Commit |
+| :---: | :---: | :--- |
+| 1 | `590948d` | Memperbarui palet warna dan tema aplikasi DailyBakery |
+| 2 | `cfc5a68` | Memperbarui konfigurasi tipografi aplikasi |
+| 3 | `ef31cc9` | Menambahkan aset gambar hero banner dan logo croissant |
+| 4 | `1c330aa` | Memperbarui konfigurasi Retrofit dan endpoint API termasuk upload foto produk |
+| 5 | `f5380e6` | Memperbarui manajemen sesi pengguna |
+| 6 | `822d98d` | Memperbarui interceptor autentikasi dan auto-refresh token |
+| 7 | `46c9612` | Memperbarui repositori dan ViewModel autentikasi |
+| 8 | `5323513` | Memperbarui layar splash dan konfigurasi MainActivity |
+| 9 | `72f76bd` | Memperbarui layar login dan registrasi |
+| 10 | `4f912af` | Memperbarui alur navigasi antar layar |
+| 11 | `622d999` | Menambahkan dukungan upload foto produk di repositori dan ViewModel |
+| 12 | `8550eb5` | Memperbarui repositori dan ViewModel jadwal PO |
+| 13 | `9d0ba23` | Menambahkan layar detail produk |
+| 14 | `3cde5e4` | Memperbarui repositori dan ViewModel pesanan |
+| 15 | `4d5a403` | Menambahkan FloatingCartBar dan penyesuaian beranda pembeli |
+| 16 | `50a4eba` | Memperbarui layar keranjang dan alur checkout |
+| 17 | `116e2fb` | Memperbarui layar riwayat pesanan dan upload bukti bayar |
+| 18 | `d3b46e4` | Menambahkan upload foto produk dan reset filter di dashboard admin |
+| 19 | `4b1efc4` | Memperbarui tab kelola pesanan admin |
+| 20 | `2f2024f` | Menambahkan model data dan repositori ulasan produk |
+| 21 | `c7f8e37` | Menambahkan ViewModel ulasan produk |
+| 22 | `3bac162` | Menambahkan dialog dan layar ulasan produk |
+| 23 | `2ff6f22` | Menambahkan penyimpanan dan layar struk offline |
