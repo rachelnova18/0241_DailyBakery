@@ -8,35 +8,66 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = BakeryDarkPrimary,
+    onPrimary = BakeryDarkOnPrimary,
+    primaryContainer = BakeryDarkPrimaryContainer,
+    onPrimaryContainer = BakerySoftRose,
+    secondary = BakeryDarkSecondary,
+    onSecondary = BakeryDarkOnSecondary,
+    secondaryContainer = BakeryDarkSurfaceVariant,
+    onSecondaryContainer = BakeryCaramelSoft,
+    tertiary = BakeryBrickRed,
+    onTertiary = Color.White,
+    background = BakeryDarkBackground,
+    onBackground = BakeryDarkText,
+    surface = BakeryDarkSurface,
+    onSurface = BakeryDarkText,
+    surfaceVariant = BakeryDarkSurfaceVariant,
+    onSurfaceVariant = BakeryDarkTextMuted,
+    outline = BakeryDarkOutline,
+    outlineVariant = BakeryDarkSurfaceVariant,
+    error = Color(0xFFF2B8B5),
+    onError = Color(0xFF601410),
+    errorContainer = Color(0xFF8C1D18),
+    onErrorContainer = BakeryErrorSoft
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = BakeryMaroon,
     onPrimary = Color.White,
+    primaryContainer = BakerySoftRose,
+    onPrimaryContainer = BakeryDeepMaroon,
+    secondary = BakeryToastedCrust,
     onSecondary = Color.White,
+    secondaryContainer = BakeryCaramelSoft,
+    onSecondaryContainer = Color(0xFF5A3408),
+    tertiary = BakeryBrickRed,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    tertiaryContainer = BakeryCreamMuted,
+    onTertiaryContainer = BakeryEspresso,
+    background = BakeryCream,
+    onBackground = BakeryEspresso,
+    surface = BakeryCream,
+    onSurface = BakeryEspresso,
+    surfaceVariant = BakeryCreamMuted,
+    onSurfaceVariant = BakeryCocoa,
+    outline = BakeryBorder,
+    outlineVariant = BakeryCreamMuted,
+    error = BakeryError,
+    onError = Color.White,
+    errorContainer = BakeryErrorSoft,
+    onErrorContainer = Color(0xFF6D1510)
 )
 
 @Composable
 fun ProjectAkhirTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Dimatikan agar palet maroon & krem DailyBakery selalu tampil di Android 12+
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -44,7 +75,6 @@ fun ProjectAkhirTheme(
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
