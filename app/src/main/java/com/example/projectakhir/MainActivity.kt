@@ -12,6 +12,7 @@ import com.example.projectakhir.data.repository.AuthRepository
 import com.example.projectakhir.data.repository.OrderRepository
 import com.example.projectakhir.data.repository.PoRepository
 import com.example.projectakhir.data.repository.ProductRepository
+import com.example.projectakhir.data.repository.ReviewRepository
 import com.example.projectakhir.ui.navigation.DailyBakeryNavGraph
 import com.example.projectakhir.ui.theme.ProjectAkhirTheme
 import com.example.projectakhir.ui.viewmodel.AuthViewModel
@@ -19,6 +20,7 @@ import com.example.projectakhir.ui.viewmodel.AuthViewModelFactory
 import com.example.projectakhir.ui.viewmodel.OrderViewModel
 import com.example.projectakhir.ui.viewmodel.PoViewModel
 import com.example.projectakhir.ui.viewmodel.ProductViewModel
+import com.example.projectakhir.ui.viewmodel.ReviewViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,6 +33,7 @@ class MainActivity : ComponentActivity() {
         val productRepository = ProductRepository(apiService)
         val poRepository = PoRepository(apiService)
         val orderRepository = OrderRepository(apiService)
+        val reviewRepository = ReviewRepository(apiService)
 
         setContent {
             ProjectAkhirTheme {
@@ -47,6 +50,9 @@ class MainActivity : ComponentActivity() {
                 val orderViewModel: OrderViewModel = viewModel(
                     factory = OrderViewModel.Factory(orderRepository)
                 )
+                val reviewViewModel: ReviewViewModel = viewModel(
+                    factory = ReviewViewModel.Factory(reviewRepository)
+                )
 
                 DailyBakeryNavGraph(
                     navController = navController,
@@ -54,7 +60,8 @@ class MainActivity : ComponentActivity() {
                     authViewModel = authViewModel,
                     productViewModel = productViewModel,
                     poViewModel = poViewModel,
-                    orderViewModel = orderViewModel
+                    orderViewModel = orderViewModel,
+                    reviewViewModel = reviewViewModel
                 )
             }
         }
