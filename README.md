@@ -4,7 +4,7 @@
 **Pengembang:** Rachel Nova Sari (20240140241)  
 **Tech Stack:** Kotlin, Jetpack Compose, Material Design 3, Retrofit, Gson, Navigation Compose, MVVM  
 **Backend API:** `0241_API_DailyBakery` (Node.js, Express.js, PostgreSQL)  
-**Navigasi:** [Setup Lokal](#-setup-lokal) | [Week 9](#-week-9-8-14-november-2026) | [Week 10](#-week-10-15-21-november-2026) | [Week 11](#-week-11-22-28-november-2026) | [Week 12](#-week-12-29-november---5-desember-2026) | [Week 13](#-week-13-6-12-desember-2026)
+**Navigasi:** [Setup Lokal](#-setup-lokal) | [Week 9](#-week-9-8-14-november-2026) | [Week 10](#-week-10-15-21-november-2026) | [Week 11](#-week-11-22-28-november-2026) | [Week 12](#-week-12-29-november---5-desember-2026) | [Week 13](#-week-13-6-12-desember-2026)| [Week 14](#-week-14-13-20-desember-2026)
 
 ---
 
@@ -138,3 +138,41 @@ Pada Week 13, pengerjaan berfokus pada implementasi dan pengujian *end-to-end* m
 | 1 | `9bc769b` | buat ProductViewModel dan PoViewModel berbasis StateFlow |
 | 2 | `0c4bddc` | tambah endpoint, repository, dan konfigurasi koneksi Produk & Jadwal PO |
 | 3 | `13fa080` | buat HomePoScreen, AdminDashboardScreen, dan integrasi NavGraph & MainActivity |
+
+---
+
+## 📌 Week 14 (13-20 Desember 2026)
+
+### Ringkasan Eksekutif Week 14
+
+Pada Week 14, pengerjaan berfokus pada implementasi dan pengujian *end-to-end* modul **Keranjang Belanja, Checkout Pesanan, Riwayat Pesanan Pembeli, Manajemen Pesanan Admin, serta Unggah & Verifikasi Bukti Pembayaran**:
+
+1. **Integrasi API & Layer Repository (`OrderRepository` & `ApiService`)**: Penambahan endpoint pesanan (`createOrder`, `getMyOrders`, `getAllOrders`, `updateOrderStatus`) serta endpoint `@Multipart` (`POST /api/orders/{id}/payment-proof`) untuk mengunggah foto bukti pembayaran, disertai penanganan error jaringan yang ramah pengguna.
+2. **Layer ViewModel (`OrderViewModel`)**: Implementasi state management keranjang belanja, *checkout*, riwayat pesanan, pembaruan status pesanan, serta konversi `Uri` gambar galeri menjadi file *multipart* untuk dikirim ke server backend.
+3. **UI Pembeli (`CartScreen` & `OrderHistoryScreen`)**: Pembuatan layar keranjang belanja dan *checkout* yang terintegrasi dengan `HomePoScreen`, serta layar riwayat pesanan yang dilengkapi tombol **Upload Bukti Bayar**, pratinjau foto berbasis **Coil Compose**, dan notifikasi *Snackbar*.
+4. **UI Admin (`AdminOrdersTab` & `AdminDashboardScreen`)**: Integrasi tab **Pesanan** pada dashboard admin lengkap dengan *FilterChip* status pesanan, tampilan foto bukti pembayaran pembeli, dan tombol aksi cepat (`Verifikasi & Proses`, `Tolak`, `Siap Diambil`, `Selesaikan`).
+5. **Konfigurasi Dependensi & Perbaikan Kompatibilitas**: Penambahan library `coil-compose` untuk pemuatan gambar, pembaruan properti `request` dan `priorResponse` pada `TokenAuthenticator.kt` agar kompatibel dengan OkHttp 4, serta penyelarasan tema dan navigasi (`NavGraph.kt` & `MainActivity.kt`).
+
+**📜 Daftar Riwayat Commit (Code) — Week 14**
+
+| No | Hash Commit | Pesan Commit |
+| :---: | :---: | :--- |
+| 1 | `7017c67` | chore: add coil-compose dependency for image loading |
+| 2 | `a522d2d` | fix: update deprecated okhttp request and priorResponse properties |
+| 3 | `c1e0eb4` | docs: add base url comment for adb reverse setup |
+| 4 | `9a4732b` | refactor: simplify user-friendly network error messages |
+| 5 | `1635074` | feat: add multipart uploadPaymentProof endpoint |
+| 6 | `6e6e303` | feat: implement uploadPaymentProof in OrderRepository |
+| 7 | `ee28bf4` | feat: add uploadPaymentProof logic in OrderViewModel |
+| 8 | `a9a6ffc` | feat: add payment proof upload button and preview in OrderHistoryScreen |
+| 9 | `fb7ac9a` | feat: display customer payment proof image in AdminOrdersTab |
+| 10 | `c96ab4d` | style: update app theme configuration |
+| 11 | `afe09da` | feat: update OrderDto model fields |
+| 12 | `55711a0` | ui: update SplashScreen layout and flow |
+| 13 | `a43adb7` | ui: update LoginScreen layout and validation |
+| 14 | `49dba31` | ui: update RegisterScreen layout and validation |
+| 15 | `30298e7` | ui: update HomePoScreen with cart and PO schedule integration |
+| 16 | `28ad230` | ui: update CartScreen checkout flow |
+| 17 | `5f2492c` | ui: integrate AdminOrdersTab in AdminDashboardScreen |
+| 18 | `53c8aa1` | feat: update NavGraph routes for order and admin flows |
+| 19 | `ea14137` | feat: update MainActivity entry setup |
