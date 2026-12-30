@@ -1,16 +1,21 @@
 package com.example.projectakhir.data.remote
 
 import com.example.projectakhir.data.model.CreateOrderRequest
+import com.example.projectakhir.data.model.CreateReviewRequest
 import com.example.projectakhir.data.model.LoginRequest
 import com.example.projectakhir.data.model.LoginResponse
 import com.example.projectakhir.data.model.OrderListApiResponse
 import com.example.projectakhir.data.model.OrderSingleApiResponse
 import com.example.projectakhir.data.model.PoSchedule
 import com.example.projectakhir.data.model.Product
+import com.example.projectakhir.data.model.ProductReviewsResponse
 import com.example.projectakhir.data.model.RegisterRequest
+import com.example.projectakhir.data.model.SingleReviewResponse
 import com.example.projectakhir.data.model.UpdateOrderStatusRequest
+import com.example.projectakhir.data.model.UpdateReviewRequest
 import com.google.gson.annotations.SerializedName
 import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -94,10 +99,33 @@ interface ApiService {
         @Body request: ProductRequest
     ): Response<DataResponse<Product>>
 
+    @Multipart
+    @POST("api/products")
+    suspend fun createProductWithPhoto(
+        @Part("nama_produk") namaProduk: RequestBody,
+        @Part("kategori") kategori: RequestBody,
+        @Part("deskripsi") deskripsi: RequestBody,
+        @Part("harga") harga: RequestBody,
+        @Part("is_available") isAvailable: RequestBody,
+        @Part foto: MultipartBody.Part
+    ): Response<DataResponse<Product>>
+
     @PUT("api/products/{id}")
     suspend fun updateProduct(
         @Path("id") id: Int,
         @Body request: ProductRequest
+    ): Response<DataResponse<Product>>
+
+    @Multipart
+    @PUT("api/products/{id}")
+    suspend fun updateProductWithPhoto(
+        @Path("id") id: Int,
+        @Part("nama_produk") namaProduk: RequestBody,
+        @Part("kategori") kategori: RequestBody,
+        @Part("deskripsi") deskripsi: RequestBody,
+        @Part("harga") harga: RequestBody,
+        @Part("is_available") isAvailable: RequestBody,
+        @Part foto: MultipartBody.Part
     ): Response<DataResponse<Product>>
 
     @DELETE("api/products/{id}")
@@ -108,7 +136,8 @@ interface ApiService {
     // === CRUDS PO SCHEDULES (Week 13) ===
     @GET("api/po-schedules")
     suspend fun getPoSchedules(
-        @Query("status") status: String? = null
+        @Query("status") status: String? = null,
+        @Query("search") search: String? = null
     ): Response<DataResponse<List<PoSchedule>>>
 
     @POST("api/po-schedules")
@@ -156,4 +185,28 @@ interface ApiService {
         @Path("id") orderId: Int,
         @Part file: MultipartBody.Part
     ): Response<OrderSingleApiResponse>
+
+    // --- REVIEWS (REQ-31 s.d. REQ-36) ---
+    @GET("api/reviews/product/{productId}")
+    suspend fun getReviewsByProduct(
+        @Path("productId") productId: Int,
+        @Query("rating") rating: Int? = null,
+        @Query("search") search: String? = null
+    ): Response<ProductReviewsResponse>
+
+    @POST("api/reviews")
+    suspend fun createReview(
+        @Body request: CreateReviewRequest
+    ): Response<SingleReviewResponse>
+
+    @PUT("api/reviews/{id}")
+    suspend fun updateReview(
+        @Path("id") reviewId: Int,
+        @Body request: UpdateReviewRequest
+    ): Response<SingleReviewResponse>
+
+    @DELETE("api/reviews/{id}")
+    suspend fun deleteReview(
+        @Path("id") reviewId: Int
+    ): Response<SingleReviewResponse>
 }
